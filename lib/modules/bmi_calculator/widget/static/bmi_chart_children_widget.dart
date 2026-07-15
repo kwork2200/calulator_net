@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 
-import 'package:calulator_net_app/modules/bmi_calculator/widget/common/bmi_common_card.dart';
+import 'package:calulator_net_app/widgets/common/common_card.dart';
 import 'package:calulator_net_app/utils/app_colors.dart';
 import 'package:calulator_net_app/utils/app_font_size.dart';
 import 'package:calulator_net_app/utils/app_font_weights.dart';
@@ -14,7 +14,7 @@ class BmiChartChildrenWidget extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return BMICommonContainer(
+    return CommonCard(
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [

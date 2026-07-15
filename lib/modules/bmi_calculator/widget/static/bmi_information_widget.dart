@@ -1,4 +1,4 @@
-import 'package:calulator_net_app/modules/bmi_calculator/widget/common/bmi_common_card.dart';
+import 'package:calulator_net_app/widgets/common/common_card.dart';
 import 'package:calulator_net_app/modules/bmi_calculator/widget/static/bmi_prime_widget.dart';
 import 'package:calulator_net_app/modules/bmi_calculator/widget/static/ponderal_index_widget.dart';
 import 'package:calulator_net_app/utils/app_colors.dart';
@@ -22,28 +22,28 @@ class BmiInformationWidget extends StatelessWidget {
         Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            BMICommonContainer(
+            CommonCard(
               child: _sectionWidget(
                 title: AppTexts.risksOverweightTitle,
                 description: AppTexts.overweightRiskDescription,
               ),
             ),
             Spacing.height(25),
-            BMICommonContainer(
+            CommonCard(
               child: _sectionWidget(
                 title: AppTexts.risksUnderweightTitle,
                 description: AppTexts.underweightRiskDescription,
               ),
             ),
             Spacing.height(25),
-            BMICommonContainer(
+            CommonCard(
               child: _sectionWidget(
                 title: AppTexts.limitationsTitle,
                 description: AppTexts.bmiLimitationsDescription,
               ),
             ),
             Spacing.height(25),
-            BMICommonContainer(
+            CommonCard(
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [

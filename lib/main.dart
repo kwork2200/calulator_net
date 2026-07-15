@@ -46,7 +46,7 @@ class MyApp extends StatelessWidget {
 // import 'package:calulator_net_app/modules/bmi_calculator/widget/bmi_information_widget.dart';
 // import 'package:calulator_net_app/modules/bmi_calculator/widget/bmi_table_children_teens_widget.dart';
 // import 'package:calulator_net_app/modules/bmi_calculator/widget/bmi_table_for_adults_widget.dart';
-// import 'package:calulator_net_app/modules/bmi_calculator/widget/common/bmi_common_card.dart';
+// import 'package:calulator_net_app/modules/bmi_calculator/widget/common/common_card.dart';
 // import 'package:calulator_net_app/utils/app_colors.dart';
 // import 'package:calulator_net_app/utils/app_dimensions.dart';
 // import 'package:calulator_net_app/utils/app_font_size.dart';

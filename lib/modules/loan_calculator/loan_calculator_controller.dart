@@ -18,9 +18,14 @@ class LoanCalculatorController extends GetxController {
   ];
 
   final List<String> payBackOptions = [
-    AppTexts.payBackMonthly,
-    AppTexts.payBackBiWeekly,
-    AppTexts.payBackWeekly,
+    AppTexts.everyDay,
+    AppTexts.everyWeek,
+    AppTexts.every2Weeks,
+    AppTexts.everyHalfMonth,
+    AppTexts.everyMonth,
+    AppTexts.everyQuarter,
+    AppTexts.every6Months,
+    AppTexts.everyYear,
   ];
 
   int _periodsPerYear(String label) {
@@ -48,10 +53,22 @@ class LoanCalculatorController extends GetxController {
 
   int _paymentsPerYear(String label) {
     switch (label) {
-      case AppTexts.payBackBiWeekly:
-        return 26;
-      case AppTexts.payBackWeekly:
+      case AppTexts.everyDay:
+        return 365;
+      case AppTexts.everyWeek:
         return 52;
+      case AppTexts.every2Weeks:
+        return 26;
+      case AppTexts.everyHalfMonth:
+        return 24;
+      case AppTexts.everyMonth:
+        return 12;
+      case AppTexts.everyQuarter:
+        return 4;
+      case AppTexts.every6Months:
+        return 2;
+      case AppTexts.everyYear:
+        return 1;
       default:
         return 12;
     }
@@ -62,7 +79,7 @@ class LoanCalculatorController extends GetxController {
   final amortizedMonthsCtrl = TextEditingController(text: "0");
   final amortizedRateCtrl = TextEditingController(text: "6");
   final Rx<String> amortizedCompound = AppTexts.compoundMonthly.obs;
-  final Rx<String> amortizedPayBack = AppTexts.payBackMonthly.obs;
+  final Rx<String> amortizedPayBack = AppTexts.everyMonth.obs;
 
   final RxBool amortizedShowResult = false.obs;
   final RxDouble amortizedPayment = 0.0.obs;
@@ -129,7 +146,7 @@ class LoanCalculatorController extends GetxController {
     amortizedMonthsCtrl.text = "0";
     amortizedRateCtrl.text = "6";
     amortizedCompound.value = AppTexts.compoundMonthly;
-    amortizedPayBack.value = AppTexts.payBackMonthly;
+    amortizedPayBack.value = AppTexts.everyMonth;
     amortizedShowResult.value = false;
   }
 

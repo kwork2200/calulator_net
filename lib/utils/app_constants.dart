@@ -8,14 +8,10 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
 
 class AppConstants {
-  static void showCommonSnackBar({
-    required String message,
-    bool isError = false,
-  }) {
+  static void showCommonSnackBar({required String message, bool isError = false}) {
     Get.snackbar(
       AppTexts.appTitle,
-      message,
-      titleText: CommonText(
+      message, titleText: CommonText(
         text: AppTexts.appTitle,
         color: AppColors.whiteColor,
         fontWeight: FontWeight.bold,
@@ -36,5 +32,22 @@ class AppConstants {
       forwardAnimationCurve: Curves.easeOutBack,
       reverseAnimationCurve: Curves.easeInBack,
     );
+  }
+
+  static String currency(double value, {String symbol = '\$'}) {
+    final isNegative = value < 0;
+    final v = value.abs();
+    final parts = v.toStringAsFixed(2).split('.');
+    final wholeDigits = parts[0];
+
+    final buffer = StringBuffer();
+    for (int i = 0; i < wholeDigits.length; i++) {
+      if (i != 0 && (wholeDigits.length - i) % 3 == 0) {
+        buffer.write(',');
+      }
+      buffer.write(wholeDigits[i]);
+    }
+
+    return "${isNegative ? '-' : ''}$symbol$buffer.${parts[1]}";
   }
 }

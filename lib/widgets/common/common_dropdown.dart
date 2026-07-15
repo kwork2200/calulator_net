@@ -1,6 +1,7 @@
 import 'package:calulator_net_app/utils/app_colors.dart';
 import 'package:calulator_net_app/utils/app_dimensions.dart';
 import 'package:calulator_net_app/utils/app_font_size.dart';
+import 'package:calulator_net_app/widgets/common/common_text.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 
@@ -34,8 +35,21 @@ class CommonDropdown extends StatelessWidget {
           style: TextStyle(
             fontSize: AppFontSize.font14,
             color: AppColors.blackColor,
+            fontWeight: FontWeight.w600,
           ),
-          items: items.map((e) => DropdownMenuItem<String>(value: e, child: Text(e))).toList(),
+          items: items.map(
+                (e) => DropdownMenuItem<String>(
+              value: e,
+              child: CommonText(
+                text: e,
+                color: AppColors.primaryColor,
+                fontSize: AppFontSize.fontSmall,
+                fontWeight: value == e
+                    ? FontWeight.bold
+                    : FontWeight.normal,
+              ),
+            ),
+          ).toList(),
           onChanged: onChanged,
         ),
       ),

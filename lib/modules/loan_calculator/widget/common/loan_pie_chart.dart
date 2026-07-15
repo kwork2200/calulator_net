@@ -2,6 +2,7 @@ import 'dart:math' as math;
 import 'package:calulator_net_app/utils/app_colors.dart';
 import 'package:calulator_net_app/utils/app_dimensions.dart';
 import 'package:calulator_net_app/utils/app_font_size.dart';
+import 'package:calulator_net_app/utils/app_font_weights.dart';
 import 'package:calulator_net_app/widgets/common/common_text.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
@@ -63,15 +64,16 @@ class CommonPieChart extends StatelessWidget {
     return Row(
       children: [
         Container(
-          width: 10.w,
-          height: 10.w,
-          decoration: BoxDecoration(color: color, shape: BoxShape.circle),
+          width: 18.w,
+          height: 12.w,
+          decoration: BoxDecoration(color: color, shape: BoxShape.rectangle,borderRadius: BorderRadius.all(Radius.circular(2.r))),
         ),
-        SizedBox(width: AppDimensions.spacingSmall),
+        SizedBox(width: AppDimensions.spacingLarge),
         CommonText(
           text: label,
-          fontSize: AppFontSize.font14,
-          color: AppColors.grey700,
+          fontSize: AppFontSize.fontSmall,
+          color: AppColors.black87,
+          fontWeight: AppFontWeights.semiBold,
         ),
       ],
     );

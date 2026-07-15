@@ -1,6 +1,6 @@
 import 'package:calulator_net_app/modules/bmi_calculator/bmi_calculator_controller.dart';
 import 'package:calulator_net_app/modules/bmi_calculator/widget/form/bmi_result_card_widget.dart';
-import 'package:calulator_net_app/modules/bmi_calculator/widget/common/bmi_common_card.dart';
+import 'package:calulator_net_app/widgets/common/common_card.dart';
 import 'package:calulator_net_app/utils/app_colors.dart';
 import 'package:calulator_net_app/utils/app_dimensions.dart';
 import 'package:calulator_net_app/utils/app_font_size.dart';
@@ -23,7 +23,7 @@ class BmiCalculatorFormWidget extends GetView<BmiCalculatorController> {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        BMICommonContainer(
+        CommonCard(
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
