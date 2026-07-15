@@ -85,7 +85,76 @@ class AppTexts {
   static const String bmiPrime = "BMI Prime";
   static const String ponderalIndexDescription =
       "The Ponderal Index (PI) is similar to BMI in that it measures the leanness or corpulence of a person based on their height and weight. The main difference between the PI and BMI is the cubing rather than squaring of the height in the formula (provided below). While BMI can be a useful tool when considering large populations, it is not reliable for determining leanness or corpulence in individuals. Although the PI suffers from similar considerations, the PI is more reliable for use with very tall or short individuals, while BMI tends to record uncharacteristically high or low body fat levels for those on the extreme ends of the height and weight spectrum. Below is the equation for computing the PI of an individual using USC, again using a 5'10\", 160-pound individual as an example:";
+  static const String loanBreadcrumb = "home / financial / loan calculator";
+  static const String loanIntro =
+      "A loan is a contract between a borrower and a lender in which the borrower receives an amount of money (principal) that they are obligated to pay back in the future. Most loans can be categorized into one of three categories:";
+  static const String loanType1 =
+      "Amortized Loan: Fixed payments paid periodically until loan maturity.";
+  static const String loanType2 =
+      "Deferred Payment Loan: Single lump sum paid at loan maturity.";
+  static const String loanType3 =
+      "Bond: Predetermined lump sum paid at loan maturity (the face or par value of a bond).";
+  static const String modifyValuesHint =
+      "Modify the values and click the Calculate button to use";
 
+  static const String amortizedTitle =
+      "Amortized Loan: Paying Back a Fixed Amount Periodically";
+  static const String amortizedSubtitle =
+      "Use this calculator for basic calculations of common loan types such as mortgages, auto loans, student loans, or personal loans.";
+  static const String amortizedDescription = """
+Many consumer loans fall into this category of loans that have regular payments that are amortized uniformly over their lifetime. Routine payments are made on principal and interest until the loan reaches maturity (is entirely paid off). Some of the most familiar amortized loans include mortgages, car loans, student loans, and personal loans. The word "loan" will probably refer to this type in everyday conversation, not the type in the second or third calculation. Below are links to calculators related to loans that fall under this category.
+""";
+
+  static const String deferredTitle =
+      "Deferred Payment Loan: Paying Back a Lump Sum Due at Maturity";
+  static const String deferredDescription = """
+A deferred payment loan requires a single lump sum payment at the end of the loan term instead of periodic payments. Interest accrues over the life of the loan and is added to the principal, resulting in a single larger amount due at maturity. This type of loan is common for short-term borrowing where the borrower does not want to make payments during the loan term.
+""";
+
+  static const String bondTitle =
+      "Bond: Paying Back a Predetermined Amount Due at Maturity";
+  static const String bondDescription = """
+Use this calculator to compute the initial value of a bond/loan based on a predetermined face value to be paid back at bond/loan maturity. The initial amount received is the present value of the future face value, discounted at the given interest rate and compounding frequency.
+""";
+
+  static const String loanAmount = "Loan Amount";
+  static const String predeterminedDueAmount = "Predetermined Due Amount";
+  static const String loanTerm = "Loan Term";
+  static const String years = "years";
+  static const String months = "months";
+  static const String interestRate = "Interest Rate";
+  static const String compound = "Compound";
+  static const String payBack = "Pay Back";
+  static const String results = "Results";
+  static const String paymentEveryMonth = "Payment Every Month";
+  static const String totalOfPayments = "Total of";
+  static const String paymentsLabel = "Payments";
+  static const String totalInterest = "Total Interest";
+  static const String amountDueAtMaturity = "Amount Due at Loan Maturity";
+  static const String amountReceivedAtStart = "Amount Received When the Loan Starts";
+  static const String principal = "Principal";
+  static const String interest = "Interest";
+  static const String viewAmortizationTable = "View Amortization Table";
+  static const String viewScheduleTable = "View Schedule Table";
+
+  static const String compoundAnnually = "Annually (APY)";
+  static const String compoundSemiannually = "Semiannually";
+  static const String compoundQuarterly = "Quarterly";
+  static const String compoundMonthly = "Monthly (APR)";
+  static const String compoundSemiMonthly = "Semi-monthly";
+  static const String compoundBiweekly = "Biweekly";
+  static const String compoundWeekly = "Weekly";
+  static const String compoundDaily = "Daily";
+  static const String compoundContinuously = "Continuously";
+
+  static const String payBackMonthly = "Every Month";
+  static const String payBackBiWeekly = "Every 2 Weeks";
+  static const String payBackWeekly = "Every Week";
+
+  static const String enterLoanAmount = "Enter loan amount";
+  static const String enterInterestRate = "Enter interest rate";
+  static const String pleaseEnterValidAmount = "Please enter a valid amount";
+  static const String pleaseEnterValidRate = "Please enter a valid rate";
   static const String piUscText = "USC Units:";
   static const String piMetricText = "SI, Metric Units:";
   static const String piUscFormula =

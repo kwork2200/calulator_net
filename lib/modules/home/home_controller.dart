@@ -32,10 +32,12 @@ class HomeController extends GetxController {
 
   void onCalculatorTap(CalculatorItemModel item) {
     if (item.routeName == AppRoutes.bmiCalculator) {
-      AppConstants.showCommonSnackBar(message: "Let's calculate your Body Mass Index.");
+      // AppConstants.showCommonSnackBar(message: "Let's calculate your Body Mass Index.");
       Get.toNamed(AppRoutes.bmiCalculator);
     } else {
-      AppConstants.showCommonSnackBar(message: '${item.title} is coming soon!');
+      Get.toNamed(AppRoutes.loanCalculator);
+      // AppConstants.showCommonSnackBar(message: '${item.title} is coming soon!');
+
     }
   }
 }
