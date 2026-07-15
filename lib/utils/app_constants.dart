@@ -50,4 +50,10 @@ class AppConstants {
 
     return "${isNegative ? '-' : ''}$symbol$buffer.${parts[1]}";
   }
+
+  static const String _calculatorBaseUrl = "https://www.calculator.net/";
+
+  static String getCalculatorUrl(String calculatorPath) {
+    return "$_calculatorBaseUrl$calculatorPath";
+  }
 }

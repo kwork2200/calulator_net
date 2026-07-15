@@ -3,6 +3,7 @@ import 'package:calulator_net_app/utils/app_colors.dart';
 import 'package:calulator_net_app/utils/app_dimensions.dart';
 import 'package:calulator_net_app/utils/app_font_size.dart';
 import 'package:calulator_net_app/utils/app_font_weights.dart';
+import 'package:calulator_net_app/utils/app_texts.dart';
 import 'package:calulator_net_app/widgets/common/common_text.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
@@ -16,14 +17,14 @@ class CommonPieChart extends StatelessWidget {
     super.key,
     required this.principal,
     required this.interest,
-    this.size = 90,
+    this.size = 110,
   });
 
   @override
   Widget build(BuildContext context) {
     final total = principal + interest;
-    final principalPercent = total <= 0 ? 0 : (principal / total * 100);
-    final interestPercent = total <= 0 ? 0 : (interest / total * 100);
+    final principalPercent = total <= 0 ? 0.0 : (principal / total * 100);
+    final interestPercent = total <= 0 ? 0.0 : (interest / total * 100);
 
     return Row(
       mainAxisSize: MainAxisSize.min,
@@ -37,11 +38,22 @@ class CommonPieChart extends StatelessWidget {
               interest: interest,
             ),
             child: Center(
-              child: CommonText(
-                text: "${principalPercent.toStringAsFixed(0)}%",
-                fontSize: AppFontSize.font14,
-                fontWeight: FontWeight.bold,
-                color: AppColors.blackColor,
+              child: Column(
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  CommonText(
+                    text: "${principalPercent.toStringAsFixed(0)}%",
+                    fontSize: AppFontSize.font14,
+                    fontWeight: AppFontWeights.extraBold,
+                    color: AppColors.cardBlue,
+                  ),
+                  CommonText(
+                    text: "${interestPercent.toStringAsFixed(0)}%",
+                    fontSize: AppFontSize.font14,
+                    fontWeight: AppFontWeights.extraBold,
+                    color: AppColors.infoGreen,
+                  ),
+                ],
               ),
             ),
           ),
@@ -51,16 +63,16 @@ class CommonPieChart extends StatelessWidget {
           crossAxisAlignment: CrossAxisAlignment.start,
           mainAxisSize: MainAxisSize.min,
           children: [
-            _legendRow(AppColors.cardBlue, "Principal"),
+            _legendRow(AppColors.cardBlue, AppTexts.principal, principalPercent),
             SizedBox(height: AppDimensions.spacingSmall),
-            _legendRow(AppColors.infoGreen, "Interest"),
+            _legendRow(AppColors.infoGreen, AppTexts.interest, interestPercent),
           ],
         ),
       ],
     );
   }
 
-  Widget _legendRow(Color color, String label) {
+  Widget _legendRow(Color color, String label, double percentage) {
     return Row(
       children: [
         Container(
@@ -71,6 +83,12 @@ class CommonPieChart extends StatelessWidget {
         SizedBox(width: AppDimensions.spacingLarge),
         CommonText(
           text: label,
+          fontSize: AppFontSize.fontSmall,
+          color: AppColors.black87,
+          fontWeight: AppFontWeights.semiBold,
+        ),
+        CommonText(
+          text: " (${percentage.toStringAsFixed(0)}%)",
           fontSize: AppFontSize.fontSmall,
           color: AppColors.black87,
           fontWeight: AppFontWeights.semiBold,

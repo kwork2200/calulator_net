@@ -27,8 +27,8 @@ class MyApp extends StatelessWidget {
             primaryColor: AppColors.primaryColor,
             scaffoldBackgroundColor: AppColors.backgroundColor,
             colorScheme: ColorScheme.fromSeed(seedColor: AppColors.primaryColor),
-            appBarTheme: const AppBarTheme(
-              backgroundColor: AppColors.primaryColor,
+            appBarTheme: AppBarTheme(
+              backgroundColor: AppColors.whiteColor,
               foregroundColor: AppColors.whiteColor,
             ),
           ),

@@ -37,6 +37,7 @@ class AmortizedFormWidget extends StatelessWidget {
               text: AppTexts.amortizedSubtitle,
               fontSize: AppFontSize.fontSmall,
               color: AppColors.blackColor,
+              softWrap: true,
             ),
             Spacing.height(AppDimensions.spacingLarge),
             _buildLabel(AppTexts.loanAmount),

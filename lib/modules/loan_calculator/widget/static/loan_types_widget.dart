@@ -8,9 +8,13 @@ import 'package:calulator_net_app/widgets/common/common_title_text.dart';
 import 'package:calulator_net_app/widgets/components/spacing_widget.dart';
 import 'package:flutter/material.dart';
 import 'package:calulator_net_app/utils/app_texts.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
 
 class LoanTypesWidget extends StatelessWidget {
-  const LoanTypesWidget({super.key});
+  final ScrollController? scrollController;
+  final List<GlobalKey>? sectionKeys;
+
+  const LoanTypesWidget({super.key, this.scrollController, this.sectionKeys});
 
   static const List<String> _loanTypes = [
     AppTexts.loanType1,
@@ -36,7 +40,7 @@ class LoanTypesWidget extends StatelessWidget {
         ...List.generate(
           _loanTypes.length,
               (index) => Padding(
-            padding: const EdgeInsets.only(bottom: 12),
+            padding:EdgeInsets.only(bottom: 12.h),
             child: Row(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
@@ -46,7 +50,23 @@ class LoanTypesWidget extends StatelessWidget {
                   color: AppColors.blackColor,
                   fontWeight: AppFontWeights.extraBold,
                 ),
-                Expanded(child: LoanTypeList(text: _loanTypes[index])),
+                Expanded(
+                  child: InkWell(
+                    onTap: () {
+                      if (scrollController != null && sectionKeys != null && index < sectionKeys!.length) {
+                        final key = sectionKeys![index];
+                        if (key.currentContext != null) {
+                          Scrollable.ensureVisible(
+                            key.currentContext!,
+                            duration: const Duration(milliseconds: 500),
+                            curve: Curves.easeInOut,
+                          );
+                        }
+                      }
+                    },
+                    child: LoanTypeList(text: _loanTypes[index]),
+                  ),
+                ),
               ],
             ),
           ),

@@ -28,6 +28,12 @@ class LoanCalculatorScreen extends GetView<LoanCalculatorController> {
 
   @override
   Widget build(BuildContext context) {
+    final scrollController = ScrollController();
+    final amortizedKey = GlobalKey();
+    final deferredKey = GlobalKey();
+    final bondKey = GlobalKey();
+    final sectionKeys = [amortizedKey, deferredKey, bondKey];
+
     return Scaffold(
       backgroundColor: AppColors.backgroundColor,
       appBar: AppBar(
@@ -42,15 +48,22 @@ class LoanCalculatorScreen extends GetView<LoanCalculatorController> {
       ),
       body: SafeArea(
         child: SingleChildScrollView(
+          controller: scrollController,
           padding: EdgeInsets.all(AppDimensions.paddingMedium),
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              LoanTypesWidget(),
+              LoanTypesWidget(
+                scrollController: scrollController,
+                sectionKeys: sectionKeys,
+              ),
+              Container(key: amortizedKey),
               AmortizedFormWidget(controller: controller,),
               Spacing.height(AppDimensions.spacingXXLarge),
+              Container(key: deferredKey),
               DeferredFormWidget(controller: controller),
               Spacing.height(AppDimensions.spacingXXLarge),
+              Container(key: bondKey),
               BondFormWidget(controller:controller),
               Spacing.height(AppDimensions.spacingXXLarge),
               LoanInformationWidget(),
