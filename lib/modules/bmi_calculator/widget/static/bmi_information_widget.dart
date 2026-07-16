@@ -1,3 +1,4 @@
+import 'package:calulator_net_app/utils/app_constants.dart';
 import 'package:calulator_net_app/widgets/common/common_card.dart';
 import 'package:calulator_net_app/modules/bmi_calculator/widget/static/bmi_prime_widget.dart';
 import 'package:calulator_net_app/modules/bmi_calculator/widget/static/ponderal_index_widget.dart';
@@ -81,7 +82,7 @@ class BmiInformationWidget extends StatelessWidget {
         Spacing.height(10),
         CommonText(
           text: description,
-          fontSize: AppFontSize.fontSmall,
+          fontSize: AppConstants.isWeb ? 5  : AppFontSize.fontSmall,
           fontWeight: AppFontWeights.normal,
           color: AppColors.black87,
           softWrap: true,
@@ -99,14 +100,16 @@ class BmiInformationWidget extends StatelessWidget {
           text: title,
           fontWeight: AppFontWeights.bold,
           color: AppColors.black87,
+          fontSize: AppConstants.isWeb ? 6 : AppFontSize.font16,
           softWrap: true,
         ),
         Spacing.height(15),
         Math.tex(
           formula,
           textStyle: TextStyle(
-            fontSize: AppFontSize.fontSmall,
+            fontSize: AppConstants.isWeb ? 16  : AppFontSize.fontSmall,
             color: AppColors.black87,
+            fontWeight: AppFontWeights.medium
           ),
         ),
         Spacing.height(25),

@@ -1,3 +1,4 @@
+import 'package:calulator_net_app/utils/app_constants.dart';
 import 'package:calulator_net_app/widgets/common/common_card.dart';
 import 'package:calulator_net_app/utils/app_colors.dart';
 import 'package:calulator_net_app/utils/app_font_size.dart';
@@ -29,7 +30,7 @@ class BmiTableChildrenTeensWidget extends StatelessWidget {
           Spacing.height(10),
           CommonText(
             text: AppTexts.bmiTableForChildrenAndTeensInfo,
-            fontSize: AppFontSize.fontSmall,
+            fontSize: AppConstants.isWeb ? 5 : AppFontSize.fontSmall,
             fontWeight: AppFontWeights.normal,
             color: AppColors.black87,
             softWrap: true,
@@ -37,7 +38,7 @@ class BmiTableChildrenTeensWidget extends StatelessWidget {
           Spacing.height(20),
           Table(
             border: TableBorder.all(color: AppColors.grey300),
-            columnWidths: {0: FlexColumnWidth(1.4), 1: FlexColumnWidth(1)},
+            columnWidths: {0: FlexColumnWidth(AppConstants.isWeb ? 0.9 : 1.4), 1: FlexColumnWidth(1)},
             children: [
               TableRow(
                 decoration: BoxDecoration(color: AppColors.primaryColor),
@@ -61,7 +62,7 @@ class BmiTableChildrenTeensWidget extends StatelessWidget {
         text: text,
         color: isHeader ? AppColors.whiteColor : AppColors.black87,
         fontWeight: isHeader ? AppFontWeights.bold : AppFontWeights.medium,
-        fontSize: AppFontSize.fontSmall,
+        fontSize: AppConstants.isWeb ? 4 : AppFontSize.fontSmall,
         softWrap: true,
       ),
     );

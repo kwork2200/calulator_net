@@ -1,4 +1,5 @@
 import 'package:calulator_net_app/utils/app_colors.dart';
+import 'package:calulator_net_app/utils/app_constants.dart';
 import 'package:calulator_net_app/utils/app_dimensions.dart';
 import 'package:calulator_net_app/utils/app_font_size.dart';
 import 'package:calulator_net_app/utils/app_texts.dart';
@@ -13,7 +14,7 @@ class InstructionBanner extends StatelessWidget {
   Widget build(BuildContext context) {
     return Container(
       width: double.infinity,
-      padding: EdgeInsets.symmetric(vertical: 12.0.h, horizontal: 16.0.w),
+      padding: EdgeInsets.symmetric(vertical: AppConstants.isWeb ? 8 : 12.0.h, horizontal: 16.0.w),
       decoration: BoxDecoration(
         color: AppColors.primaryColor.withOpacity(0.5),
         boxShadow: [
@@ -30,14 +31,14 @@ class InstructionBanner extends StatelessWidget {
           Icon(
             Icons.arrow_drop_down_circle,
             color: AppColors.whiteColor,
-            size: AppDimensions.iconLarge,
+            size: AppConstants.isWeb ? 35 : AppDimensions.iconLarge,
           ),
           SizedBox(width: 12.0),
           Flexible(
             child: CommonText(
               text: AppTexts.modifyTheValues,
               color: AppColors.whiteColor,
-              fontSize: AppFontSize.fontSmall,
+              fontSize: AppConstants.isWeb ? 6 : AppFontSize.fontSmall,
               fontWeight: FontWeight.w500,
               textAlign: TextAlign.start,
               softWrap: true,

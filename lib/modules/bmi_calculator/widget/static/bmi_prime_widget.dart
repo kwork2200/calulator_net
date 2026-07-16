@@ -1,3 +1,4 @@
+import 'package:calulator_net_app/utils/app_constants.dart';
 import 'package:calulator_net_app/widgets/common/common_card.dart';
 import 'package:calulator_net_app/utils/app_colors.dart';
 import 'package:calulator_net_app/utils/app_font_size.dart';
@@ -37,20 +38,20 @@ class BmiPrimeWidget extends StatelessWidget {
             children: [
               CommonText(
                 text: AppTexts.bmiPrimeDescription1,
-                fontSize: AppFontSize.fontSmall,
+                fontSize: AppConstants.isWeb ? 5 : AppFontSize.fontSmall,
                 color: AppColors.black87,
                 softWrap: true,
               ),
               Math.tex(
                 r'BMI_{\mathrm{upper}}',
                 textStyle: TextStyle(
-                  fontSize: 14.sp,
+                  fontSize: AppConstants.isWeb ? 26 : 14.sp,
                   color: AppColors.black87,
                 ),
               ),
               CommonText(
                 text: AppTexts.bmiPrimeDescription2,
-                fontSize: AppFontSize.fontSmall,
+                fontSize: AppConstants.isWeb ? 5 : AppFontSize.fontSmall,
                 color: AppColors.black87,
               ),
             ],
@@ -58,7 +59,7 @@ class BmiPrimeWidget extends StatelessWidget {
           Spacing.height(15),
           CommonText(
             text: AppTexts.bmiPrimeFormulaText,
-            fontSize: AppFontSize.fontSmall,
+            fontSize: AppConstants.isWeb ? 5 : AppFontSize.fontSmall,
             color: AppColors.black87,
           ),
           Spacing.height(25),
@@ -66,7 +67,7 @@ class BmiPrimeWidget extends StatelessWidget {
             child: Math.tex(
               r'\text{BMI Prime}=\frac{\text{BMI}}{25}',
               textStyle: TextStyle(
-                fontSize: 14.sp,
+                fontSize: AppConstants.isWeb ? 26 : 14.sp,
                 color: AppColors.black87,
               ),
             ),
@@ -74,7 +75,7 @@ class BmiPrimeWidget extends StatelessWidget {
           Spacing.height(16),
           CommonText(
             text: AppTexts.bmiPrimeClassificationInfo,
-            fontSize: AppFontSize.fontSmall,
+            fontSize: AppConstants.isWeb ? 5 : AppFontSize.fontSmall,
             fontWeight: AppFontWeights.normal,
             color: AppColors.black87,
             softWrap: true,
@@ -111,7 +112,7 @@ class BmiPrimeWidget extends StatelessWidget {
           Spacing.height(20),
           CommonText(
             text: AppTexts.bmiPrimeFooter,
-            fontSize: AppFontSize.fontSmall,
+            fontSize: AppConstants.isWeb ? 5 : AppFontSize.fontSmall,
             fontWeight: AppFontWeights.normal,
             color: AppColors.black87,
             softWrap: true,
@@ -128,7 +129,8 @@ class BmiPrimeWidget extends StatelessWidget {
         text: text,
         color: isHeader ? AppColors.whiteColor : AppColors.black87,
         fontWeight: isHeader ? AppFontWeights.bold : AppFontWeights.medium,
-        fontSize: isHeader ? AppFontSize.fontSmall : AppFontSize.fontNeNoSmall,
+        fontSize: isHeader ? (AppConstants.isWeb ? 4 : AppFontSize.fontSmall)
+            : (AppConstants.isWeb ? 4 : AppFontSize.fontNeNoSmall),
         softWrap: true,
       ),
     );

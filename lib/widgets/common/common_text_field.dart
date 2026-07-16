@@ -1,3 +1,4 @@
+import 'package:calulator_net_app/utils/app_constants.dart';
 import 'package:calulator_net_app/utils/app_dimensions.dart';
 import 'package:calulator_net_app/utils/app_font_weights.dart';
 import 'package:flutter/material.dart';
@@ -117,9 +118,7 @@ class _CommonTextFieldState extends State<CommonTextField> {
       focusNode: widget.focusNode,
       inputFormatters: widget.inputFormatters,
       cursorColor: AppColors.primaryColor,
-      style: widget.textStyle ??
-          TextStyle(
-              fontSize: AppFontSize.font14, color: AppColors.blackColor),
+      style: widget.textStyle ?? TextStyle(fontSize: AppConstants.isWeb ? 14 : AppFontSize.font14, color: AppColors.blackColor),
       decoration: InputDecoration(
         hintText: widget.hintText,
         labelText: widget.labelText,
@@ -127,8 +126,8 @@ class _CommonTextFieldState extends State<CommonTextField> {
         suffixIcon: widget.suffixIcon,
         contentPadding: widget.contentPadding ??
             EdgeInsets.symmetric(
-              horizontal: 16.w,
-              vertical: 10.h,
+              horizontal: AppConstants.isWeb ? 6 : 16.w,
+              vertical: AppConstants.isWeb ? 8 : 10.h,
             ),
         filled: widget.filled ?? true,
         fillColor: widget.fillColor ?? AppColors.primaryColor.withOpacity(0.05),
@@ -148,7 +147,7 @@ class _CommonTextFieldState extends State<CommonTextField> {
               borderRadius: BorderRadius.circular(AppDimensions.radiusSmall),
               borderSide: BorderSide(
                 color: AppColors.primaryColor,
-                width: 1.5.w,
+                width: AppConstants.isWeb ? 2 : 1.5.w,
               ),
             ),
         errorBorder: widget.errorBorder ??
@@ -156,21 +155,21 @@ class _CommonTextFieldState extends State<CommonTextField> {
               borderRadius: BorderRadius.circular(AppDimensions.radiusSmall),
               borderSide: BorderSide(
                 color: AppColors.errorColor,
-                width: 2.w,
+                width: AppConstants.isWeb ? 2 : 2.w,
               ),
             ),
         focusedErrorBorder: widget.focusedErrorBorder ??
             OutlineInputBorder(
               borderRadius: BorderRadius.circular(AppDimensions.radiusSmall),
-              borderSide: const BorderSide(
+              borderSide: BorderSide(
                 color: AppColors.errorColor,
-                width: 2,
+                width: AppConstants.isWeb ? 2 : 2.w,
               ),
             ),
         hintStyle: widget.hintStyle ??
             TextStyle(
               color: AppColors.grey600,
-              fontSize: AppFontSize.fontSmall,
+              fontSize: AppConstants.isWeb ?  14 : AppFontSize.fontSmall,
               fontWeight: AppFontWeights.normal,
             ),
         labelStyle: TextStyle(

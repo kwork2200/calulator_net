@@ -1,4 +1,5 @@
 import 'package:calulator_net_app/utils/app_colors.dart';
+import 'package:calulator_net_app/utils/app_constants.dart';
 import 'package:calulator_net_app/utils/app_font_size.dart';
 import 'package:calulator_net_app/utils/app_font_weights.dart';
 import 'package:flutter/material.dart';
@@ -60,16 +61,16 @@ class CommonButton extends StatelessWidget {
           children: [
             if (leftIcon != null) ...[
               leftIcon!,
-              SizedBox(width: 8.w),
+              SizedBox(width: AppConstants.isWeb ? 7 : 8.w),
             ],
             CommonText(
               text: text,
-              fontSize: fontSize ?? AppFontSize.font14,
+              fontSize: fontSize ?? (AppConstants.isWeb ? 6 : AppFontSize.font14),
               fontWeight: fontWeight ?? AppFontWeights.bold,
               color: textColor ?? AppColors.whiteColor,
             ),
             if (rightIcon != null) ...[
-              SizedBox(width: 8.w),
+              SizedBox(width: AppConstants.isWeb ? 7 : 8.w),
               rightIcon!,
             ],
           ],

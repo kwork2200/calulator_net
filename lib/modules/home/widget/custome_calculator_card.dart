@@ -1,5 +1,6 @@
 import 'package:calulator_net_app/modules/home/model/calculator_item_model.dart';
 import 'package:calulator_net_app/utils/app_colors.dart';
+import 'package:calulator_net_app/utils/app_constants.dart';
 import 'package:calulator_net_app/utils/app_dimensions.dart';
 import 'package:calulator_net_app/utils/app_font_size.dart';
 import 'package:calulator_net_app/utils/app_font_weights.dart';
@@ -22,7 +23,7 @@ class CustomCalculatorCard extends StatelessWidget {
       onTap: onTap,
       child: AnimatedContainer(
         duration: const Duration(milliseconds: 250),
-        padding: EdgeInsets.all(AppDimensions.paddingMedium),
+        padding: EdgeInsets.all(AppConstants.isWeb ? 16 : AppDimensions.paddingMedium),
         decoration: BoxDecoration(
           color: AppColors.backgroundColor,
           borderRadius: BorderRadius.circular(AppDimensions.radiusMedium),
@@ -37,7 +38,7 @@ class CustomCalculatorCard extends StatelessWidget {
         child: Row(
           children: [
             Container(
-              padding: EdgeInsets.all(AppDimensions.paddingSmall),
+              padding: EdgeInsets.all(AppConstants.isWeb ? 7 : AppDimensions.paddingSmall),
               decoration: BoxDecoration(
                 color: AppColors.primaryColor.withOpacity(.12),
                 borderRadius: BorderRadius.circular(
@@ -47,21 +48,21 @@ class CustomCalculatorCard extends StatelessWidget {
               child: Icon(
                 item.icon,
                 color: AppColors.primaryColor,
-                size: AppDimensions.iconMedium + 6.sp,
+                size: AppConstants.isWeb ? 35 : AppDimensions.iconMedium + 6.sp,
               ),
             ),
-            Spacing.width(AppDimensions.spacingXLarge),
+            Spacing.width(AppConstants.isWeb ? 05 : AppDimensions.spacingXLarge),
             Expanded(
               child: CommonText(
                 text: item.title,
-                fontSize: AppFontSize.font16,
+                fontSize: AppConstants.isWeb ? 7 :  AppFontSize.font16,
                 fontWeight: AppFontWeights.medium,
                 color: AppColors.primaryColor,
               ),
             ),
             Icon(
               Icons.arrow_forward_ios_rounded,
-              size: AppDimensions.iconMedium,
+              size: AppConstants.isWeb ? 35 : AppDimensions.iconMedium,
               color: AppColors.primaryColor,
             ).animate(onPlay: (controller) => controller.repeat()).moveX(begin: 0, end: 4, duration: 700.ms,
             ),

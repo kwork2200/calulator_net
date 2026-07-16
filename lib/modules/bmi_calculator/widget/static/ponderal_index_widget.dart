@@ -1,3 +1,4 @@
+import 'package:calulator_net_app/utils/app_constants.dart';
 import 'package:calulator_net_app/widgets/common/common_card.dart';
 import 'package:calulator_net_app/utils/app_colors.dart';
 import 'package:calulator_net_app/utils/app_font_size.dart';
@@ -22,7 +23,7 @@ class PonderalIndexWidget extends StatelessWidget {
           Spacing.height(10),
           CommonText(
             text: AppTexts.ponderalIndexDescription,
-            fontSize: AppFontSize.fontSmall,
+            fontSize: AppConstants.isWeb ? 5 : AppFontSize.fontSmall,
             fontWeight: AppFontWeights.normal,
             color: AppColors.black87,
             softWrap: true,
@@ -31,13 +32,14 @@ class PonderalIndexWidget extends StatelessWidget {
           CommonText(
             text: AppTexts.piUscText,
             fontWeight: AppFontWeights.bold,
+            fontSize: AppConstants.isWeb ? 6 : AppFontSize.font16,
             color: AppColors.black87,
           ),
           Spacing.height(20),
           Math.tex(
             AppTexts.piUscFormula,
             textStyle: TextStyle(
-              fontSize: AppFontSize.fontSmall,
+              fontSize: AppConstants.isWeb ? 16  : AppFontSize.fontSmall,
               color: AppColors.black87,
             ),
           ),
@@ -45,13 +47,14 @@ class PonderalIndexWidget extends StatelessWidget {
           CommonText(
             text: AppTexts.piMetricText,
             fontWeight: AppFontWeights.bold,
+            fontSize: AppConstants.isWeb ? 6 : AppFontSize.font16,
             color: AppColors.black87,
           ),
           Spacing.height(20),
           Math.tex(
             AppTexts.piMetricFormula,
             textStyle: TextStyle(
-              fontSize: AppFontSize.fontSmall,
+              fontSize: AppConstants.isWeb ? 16  : AppFontSize.fontSmall,
               color: AppColors.black87,
             ),
           ),

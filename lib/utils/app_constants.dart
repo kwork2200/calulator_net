@@ -3,11 +3,14 @@ import 'package:calulator_net_app/utils/app_dimensions.dart';
 import 'package:calulator_net_app/utils/app_font_size.dart';
 import 'package:calulator_net_app/utils/app_texts.dart';
 import 'package:calulator_net_app/widgets/common/common_text.dart';
+import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
 
 class AppConstants {
+  static bool get isWeb => kIsWeb;
+
   static void showCommonSnackBar({required String message, bool isError = false}) {
     Get.snackbar(
       AppTexts.appTitle,

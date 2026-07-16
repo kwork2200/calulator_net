@@ -1,4 +1,5 @@
 import 'package:calulator_net_app/utils/app_colors.dart';
+import 'package:calulator_net_app/utils/app_constants.dart';
 import 'package:calulator_net_app/utils/app_font_size.dart';
 import 'package:calulator_net_app/widgets/common/common_text.dart';
 import 'package:calulator_net_app/widgets/common/common_text.dart';
@@ -16,13 +17,13 @@ class SuffixLabelWidget extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Padding(
-      padding: EdgeInsets.only(right: 12.w),
+      padding: EdgeInsets.only(right: AppConstants.isWeb ? 8 :12.w),
       child: Center(
         widthFactor: 1,
         child: CommonText(
           text: text,
           color: AppColors.grey700,
-          fontSize: AppFontSize.fontSmall,
+          fontSize: AppConstants.isWeb ? 4 : AppFontSize.fontSmall,
         ),
       ),
     );

@@ -1,5 +1,6 @@
 import 'package:calulator_net_app/modules/bmi_calculator/bmi_calculator_controller.dart';
 import 'package:calulator_net_app/modules/bmi_calculator/widget/form/bmi_result_card_widget.dart';
+import 'package:calulator_net_app/utils/app_constants.dart';
 import 'package:calulator_net_app/widgets/common/common_card.dart';
 import 'package:calulator_net_app/utils/app_colors.dart';
 import 'package:calulator_net_app/utils/app_dimensions.dart';
@@ -29,7 +30,7 @@ class BmiCalculatorFormWidget extends GetView<BmiCalculatorController> {
             children: [
               Spacing.height(10),
               _buildUnitTabs(),
-              Spacing.height(16),
+              Spacing.height(AppConstants.isWeb ? 22 : 16),
               _labeledWithTextField(
                 label: AppTexts.age,
                 trailing:AppTexts.ageRange,
@@ -40,9 +41,9 @@ class BmiCalculatorFormWidget extends GetView<BmiCalculatorController> {
                   filled: false,
                 ),
               ),
-              Spacing.height(14),
+              Spacing.height(AppConstants.isWeb ? 18 : 14),
               _buildGenderSelector(),
-              Spacing.height(8),
+              Spacing.height(AppConstants.isWeb ? 18 : 8),
               Obx(() {
                 switch (controller.unitSystem.value) {
                   case BmiUnitSystem.us:
@@ -89,7 +90,7 @@ class BmiCalculatorFormWidget extends GetView<BmiCalculatorController> {
                 textAlign: TextAlign.center,
                 color: isSelected ? AppColors.whiteColor : AppColors.grey700,
                 fontWeight: FontWeight.w600,
-                fontSize: AppFontSize.fontSmall,
+                fontSize: AppConstants.isWeb ? 6 : AppFontSize.fontSmall,
               ),
             ),
           ),
@@ -117,7 +118,7 @@ class BmiCalculatorFormWidget extends GetView<BmiCalculatorController> {
               text: AppTexts.gender,
               fontWeight: AppFontWeights.extraBold,
               color: AppColors.primaryColor,
-              fontSize: AppFontSize.font14,
+              fontSize: AppConstants.isWeb ? 5 : AppFontSize.font14,
             ),
           ),
           Expanded(
@@ -133,7 +134,7 @@ class BmiCalculatorFormWidget extends GetView<BmiCalculatorController> {
                   text: AppTexts.male,
                   fontWeight: AppFontWeights.normal,
                   color: AppColors.blackColor,
-                  fontSize: AppFontSize.font14,
+                  fontSize: AppConstants.isWeb ? 5 : AppFontSize.font14,
                 ),
                 Spacing.width(12),
                 Radio<BmiGender>(
@@ -146,7 +147,7 @@ class BmiCalculatorFormWidget extends GetView<BmiCalculatorController> {
                   text: AppTexts.female,
                   fontWeight: AppFontWeights.normal,
                   color: AppColors.blackColor,
-                  fontSize: AppFontSize.font14,
+                  fontSize: AppConstants.isWeb ? 5 : AppFontSize.font14,
                 ),
               ],
             ),
@@ -163,22 +164,22 @@ class BmiCalculatorFormWidget extends GetView<BmiCalculatorController> {
           child: CommonButton(
             text:AppTexts.calculate,
             onPressed: controller.calculate,
-            height: 40.h,
+            height: AppConstants.isWeb ? 45 :40.h,
             backgroundColor: AppColors.primaryColor,
             textColor: AppColors.whiteColor,
             leftIcon: Icon(
               Icons.arrow_drop_down_circle,
               color: AppColors.whiteColor,
-              size: AppDimensions.iconMedium,
+              size: AppConstants.isWeb ? 24 :AppDimensions.iconMedium,
             ),
           ),
         ),
-        Spacing.width(12),
+        Spacing.width(AppConstants.isWeb ? 5 : 12),
         Expanded(
           child: CommonButton(
             text: AppTexts.clear,
             onPressed: controller.clear,
-            height: 40.h,
+            height: AppConstants.isWeb ? 45 : 40.h,
             backgroundColor: AppColors.whiteColor,
             borderColor: AppColors.primaryColor,
             textColor: AppColors.primaryColor,
@@ -302,20 +303,20 @@ class BmiCalculatorFormWidget extends GetView<BmiCalculatorController> {
               text: label,
               fontWeight: AppFontWeights.extraBold,
               color: AppColors.primaryColor,
-              fontSize: AppFontSize.font14,
+              fontSize: AppConstants.isWeb ? 5 : AppFontSize.font14,
             ),
             if (trailing != null) ...[
-              Spacing.width(8),
+              Spacing.width(AppConstants.isWeb ? 3 : 8),
               CommonText(
                 text: "($trailing)",
-                fontSize: AppFontSize.fontSmall,
+                fontSize: AppConstants.isWeb ? 4 : AppFontSize.fontSmall,
                 color: AppColors.black87,
                 fontWeight: AppFontWeights.medium,
               ),
             ],
           ],
         ),
-        Spacing.height(6),
+        Spacing.height(AppConstants.isWeb ? 8 : 6),
         child,
       ],
     );

@@ -1,3 +1,4 @@
+import 'package:calulator_net_app/utils/app_constants.dart';
 import 'package:calulator_net_app/widgets/common/common_card.dart';
 import 'package:calulator_net_app/utils/app_colors.dart';
 import 'package:calulator_net_app/utils/app_font_size.dart';
@@ -33,7 +34,7 @@ class BmiTableForAdultsWidget extends StatelessWidget {
           Spacing.height(10),
           CommonText(
             text: AppTexts.bmiTableFOrAdultsInfo,
-            fontSize: AppFontSize.fontSmall,
+            fontSize: AppConstants.isWeb ? 5 : AppFontSize.fontSmall,
             fontWeight: AppFontWeights.normal,
             color: AppColors.black87,
             softWrap: true,
@@ -65,7 +66,7 @@ class BmiTableForAdultsWidget extends StatelessWidget {
         text: text,
         color: isHeader ? AppColors.whiteColor : AppColors.black87,
         fontWeight: isHeader ? AppFontWeights.bold : AppFontWeights.medium,
-        fontSize: AppFontSize.fontSmall,
+        fontSize: AppConstants.isWeb ? 4 : AppFontSize.fontSmall,
       ),
     );
   }

@@ -1,3 +1,4 @@
+import 'package:calulator_net_app/utils/app_constants.dart';
 import 'package:flutter/material.dart';
 
 import 'package:calulator_net_app/widgets/common/common_card.dart';
@@ -24,7 +25,7 @@ class BmiChartChildrenWidget extends StatelessWidget {
           Spacing.height(10),
           CommonText(
             text: AppTexts.bmiChartChildrenDescription,
-            fontSize: AppFontSize.fontSmall,
+            fontSize: AppConstants.isWeb ? 5 : AppFontSize.fontSmall,
             fontWeight: AppFontWeights.normal,
             color: AppColors.black87,
             softWrap: true,
@@ -43,7 +44,7 @@ class BmiChartChildrenWidget extends StatelessWidget {
       onTap: onTap,
       child: CommonText(
         text: text,
-        fontSize: AppFontSize.fontSmall,
+        fontSize: AppConstants.isWeb ? 4 : AppFontSize.fontSmall,
         fontWeight: AppFontWeights.medium,
         color: AppColors.textUnderLineColor,
         decoration: TextDecoration.underline,

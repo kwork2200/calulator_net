@@ -1,4 +1,5 @@
 import 'package:calulator_net_app/utils/app_colors.dart';
+import 'package:calulator_net_app/utils/app_constants.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 
@@ -20,7 +21,7 @@ class CommonCard extends StatelessWidget {
   Widget build(BuildContext context) {
     return Container(
       width: double.infinity,
-      padding: padding ?? EdgeInsets.all(16.r),
+      padding: padding ?? EdgeInsets.all(AppConstants.isWeb ? 25 : 16.r),
       decoration: BoxDecoration(
         color: color ?? AppColors.whiteColor,
         borderRadius: BorderRadius.circular(10.r),
